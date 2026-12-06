@@ -1,0 +1,10 @@
+@model List<Device>
+<h1>Devices/list</h1>
+<div class="row">
+@foreach(Device device in Model)
+{
+    <div class="col-4">
+    @await Html.PartialAsync("_DeviceCard",device)
+    </div>
+}
+</div>

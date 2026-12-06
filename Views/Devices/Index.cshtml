@@ -1,0 +1,14 @@
+@model List<Device>
+
+<h1>Devices/index</h1>
+<div class="row">
+@foreach(Device device in Model)
+{
+    if(device.IsActive && device.Stock>0)
+    {
+    <div class="col-4">
+    @await Html.PartialAsync("_DeviceCard",device)
+    </div>
+    }
+}
+</div>

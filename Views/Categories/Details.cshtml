@@ -1,0 +1,9 @@
+@model Category
+<h1>Categories/details</h1>
+
+
+@if (Model == null)
+{
+    <div class="alert alert-warning mt-3">Kategori bulunamadı.</div>
+    <a asp-controller="Categories" asp-action="List" class="btn btn-secondary">Kategorilere Dön</a>
+}

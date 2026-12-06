@@ -1,0 +1,14 @@
+namespace CampusTech.Models;
+public class Device()
+{
+    public int Id { get; set; }
+    public string? Title { get; set; }
+    public string? Description { get; set; }
+    public int Price { get; set; }
+    public string? ImageUrl { get; set; }
+
+    public int Stock { get; set; }
+
+    public bool IsActive { get; set; }
+    public bool IsFeatured { get; set; }
+}
