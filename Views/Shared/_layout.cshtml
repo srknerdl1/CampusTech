@@ -4,15 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/style.css">
+
     <title>Document</title>
     
 </head>
 <body>
-    <header>
-        @await Html.PartialAsync("_navbar")
+    <header class="ct-navbar-wrap sticky-top">
+        @await Html.PartialAsync("Partials/_navbar")
     </header>
+    <section>
+        @await RenderSectionAsync("HeroSlider", required: false)
+        </section>
     <main class="container my-3">
         @RenderBody()
     </main>
+   <footer>
+       @await Html.PartialAsync("Partials/_footer")
+   </footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

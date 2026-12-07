@@ -36,6 +36,36 @@ namespace CampusTech.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Kategoriler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Mekanik klavyeler, kablosuz mouselar ve masaüstü çalışma ekipmanları.",
+                            IsActive = true,
+                            Name = "Klavye & Mouse"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Kod yazma, tasarım ve çoklu ekran kurulumları için monitörler.",
+                            IsActive = true,
+                            Name = "Monitör & Görüntü"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Odaklanma, çevrimiçi toplantı ve atölye sunumları için ses ekipmanları.",
+                            IsActive = true,
+                            Name = "Ses & Kulaklık"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "USB-C hub, adaptör, kablo ve laboratuvar bağlantı donanımları.",
+                            IsActive = false,
+                            Name = "Ağ & Bağlantı"
+                        });
                 });
 
             modelBuilder.Entity("CampusTech.Models.Device", b =>
@@ -68,6 +98,74 @@ namespace CampusTech.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Urunler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Sessiz switch yapısına sahip, yazılım ve günlük çalışma odaklı kompakt mekanik klavye.",
+                            ImageUrl = "1.jpg",
+                            IsActive = true,
+                            IsFeatured = true,
+                            Price = 2450,
+                            Stock = 14,
+                            Title = "Mekanik Klavye (TKL)"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Geniş görüş açısı ve net görüntü kalitesi sunan, kodlama ve sunumlar için ideal monitör.",
+                            ImageUrl = "2.jpg",
+                            IsActive = true,
+                            IsFeatured = true,
+                            Price = 7800,
+                            Stock = 6,
+                            Title = "27 inç IPS Monitör"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Kütüphane ve laboratuvar ortamında odaklanmayı destekleyen, rahat pedli kulaklık.",
+                            ImageUrl = "3.jpg",
+                            IsActive = true,
+                            IsFeatured = false,
+                            Price = 3200,
+                            Stock = 8,
+                            Title = "Stüdyo Kulak Üstü Kulaklık"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Uzun süreli kullanımda bilek yorgunluğunu azaltan, çift mod bağlantılı kablosuz mouse.",
+                            ImageUrl = "4.jpg",
+                            IsActive = true,
+                            IsFeatured = false,
+                            Price = 1650,
+                            Stock = 20,
+                            Title = "Kablosuz Ergonomik Mouse"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "HDMI, USB-A ve kart okuyucu portlarını tek kablo üzerinden sunan hub adaptör.",
+                            ImageUrl = "5.jpg",
+                            IsActive = false,
+                            IsFeatured = true,
+                            Price = 1900,
+                            Stock = 0,
+                            Title = "USB-C Çoklu Bağlantı İstasyonu"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Basınca duyarlı kalemiyle eskiz, diyagram ve not alma çalışmaları için grafik tablet.",
+                            ImageUrl = "6.jpg",
+                            IsActive = false,
+                            IsFeatured = false,
+                            Price = 4100,
+                            Stock = 0,
+                            Title = "Dijital Çizim Tableti"
+                        });
                 });
 #pragma warning restore 612, 618
         }

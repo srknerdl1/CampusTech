@@ -1,0 +1,53 @@
+<footer class="ct-footer mt-5">
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Marka ve Kısa Açıklama -->
+            <div class="col-lg-5">
+                <a class="ct-brand fw-bold text-white text-decoration-none d-inline-flex align-items-center gap-2 mb-3"
+                   asp-controller="Home" asp-action="Index">
+                    <span class="ct-brand-badge">CT</span>
+                    <span>CampusTech</span>
+                </a>
+                <p class="ct-footer-text mb-0">
+                    Kodlama, laboratuvar ve kampüs yaşamı için seçilmiş donanım ve teknoloji ürünleri.
+                    Güncel stok ve şeffaf fiyatlarla ihtiyacına uygun ekipmanı hızlıca bul.
+                </p>
+            </div>
+
+            <!-- Hızlı Bağlantılar -->
+            <div class="col-6 col-lg-3 offset-lg-1">
+                <h6 class="ct-footer-title mb-3">Keşfet</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                    <li>
+                        <a class="ct-footer-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                    </li>
+                    <li>
+                        <a class="ct-footer-link" asp-controller="Devices" asp-action="List">Tüm Cihazlar</a>
+                    </li>
+                    <li>
+                        <a class="ct-footer-link" asp-controller="Categories" asp-action="List">Kategoriler</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Kurumsal -->
+            <div class="col-6 col-lg-3">
+                <h6 class="ct-footer-title mb-3">Kurumsal</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                    <li>
+                        <a class="ct-footer-link" asp-controller="Home" asp-action="About">Hakkımızda</a>
+                    </li>
+                    <li>
+                        <a class="ct-footer-link" asp-controller="Home" asp-action="Contact">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="ct-footer-divider my-3">
+
+        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-2 small ct-footer-copy">
+            <span>&copy; @DateTime.Now.Year CampusTech. Tüm hakları saklıdır.</span>
+        </div>
+    </div>
+</footer>

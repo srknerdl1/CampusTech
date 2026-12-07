@@ -1,0 +1,393 @@
+:root {
+    --ct-dark: #0f172a;
+    --ct-dark-soft: #1e293b;
+    --ct-accent: #0284c7;
+    --ct-accent-hover: #0369a1;
+    --ct-accent-soft: rgba(2, 132, 199, 0.12);
+    --ct-surface: #f8fafc;
+    --ct-border: #e2e8f0;
+    --ct-text: #0f172a;
+    --ct-muted: #64748b;
+}
+
+body {
+    background-color: var(--ct-surface);
+    color: var(--ct-text);
+}
+
+/* Navbar */
+.ct-navbar {
+    background-color: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ct-brand {
+    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+}
+
+.ct-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.ct-nav-link {
+    color: rgba(226, 232, 240, 0.85) !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.ct-nav-link:hover,
+.ct-nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.ct-btn-accent {
+    background-color: var(--ct-accent);
+    border-color: var(--ct-accent);
+    color: #ffffff;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ct-btn-accent:hover {
+    background-color: var(--ct-accent-hover);
+    border-color: var(--ct-accent-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Hero Slider */
+.ct-hero-carousel {
+    background-color: var(--ct-dark);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.ct-slide-box {
+    position: relative;
+    min-height: 390px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.ct-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.ct-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(15, 23, 42, 0.72) 55%,
+        rgba(15, 23, 42, 0.3) 100%
+    );
+    pointer-events: none;
+}
+
+.ct-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    padding: 2.25rem 4.25rem;
+}
+
+.ct-carousel-arrow {
+    width: 3.25rem;
+    z-index: 3;
+}
+
+@media (max-width: 767.98px) {
+    .ct-slide-box {
+        min-height: 340px;
+    }
+
+    .ct-hero-content {
+        padding: 1.5rem 3.25rem;
+    }
+}
+
+.ct-hero-badge {
+    background-color: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    font-weight: 600;
+    padding: 0.45em 0.75em;
+}
+
+.ct-hero-desc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+/* Kategoriler Paneli */
+.ct-cat-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border: 1px solid var(--ct-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+}
+
+.ct-cat-pill {
+    background-color: var(--ct-accent-soft);
+    color: var(--ct-accent-hover);
+    font-weight: 600;
+    padding: 0.45em 0.8em;
+}
+
+.ct-cat-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background-color: var(--ct-surface);
+    border: 1px solid transparent;
+    color: var(--ct-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.ct-cat-link:hover {
+    background-color: var(--ct-accent-soft);
+    border-color: rgba(2, 132, 199, 0.25);
+    color: var(--ct-accent-hover);
+    transform: translateX(3px);
+}
+
+.ct-cat-chevron {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--ct-muted);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.ct-cat-link:hover .ct-cat-chevron {
+    color: var(--ct-accent);
+    transform: translateX(2px);
+}
+
+
+
+/* Ürün Kartları */
+.ct-device-card {
+    background-color: #ffffff;
+    border: 1px solid var(--ct-border) !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-device-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09);
+    border-color: rgba(2, 132, 199, 0.3) !important;
+}
+
+.ct-device-img-wrap {
+    height: 270px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+.ct-device-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.ct-device-card:hover .ct-device-img {
+    transform: scale(1.04);
+}
+
+.ct-stock-badge,
+.ct-featured-badge {
+    z-index: 2;
+    font-weight: 600;
+    padding: 0.45em 0.75em;
+    border-radius: 8px;
+}
+
+.ct-featured-badge {
+    background-color: var(--ct-accent-soft);
+    color: var(--ct-accent-hover);
+    border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.ct-device-title {
+    font-size: 1.05rem;
+    color: var(--ct-text);
+    line-height: 1.35;
+}
+
+.ct-device-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+.ct-price-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ct-device-price {
+    font-size: 1.15rem;
+    color: var(--ct-dark);
+}
+
+/* Ürün Detay Sayfası */
+.ct-detail-card {
+    background-color: #ffffff;
+    border: 1px solid var(--ct-border);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.ct-detail-img-col {
+    background-color: #ffffff;
+    border-right: 1px solid var(--ct-border);
+}
+
+@media (max-width: 991.98px) {
+    .ct-detail-img-col {
+        border-right: none;
+        border-bottom: 1px solid var(--ct-border);
+    }
+}
+
+.ct-detail-img-wrap {
+    height: 100%;
+    min-height: 340px;
+    max-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.ct-detail-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ct-detail-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.ct-detail-price {
+    font-size: 1.75rem;
+    color: var(--ct-dark);
+}
+
+.ct-detail-price-box {
+    background-color: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+}
+
+.ct-detail-meta {
+    background-color: var(--ct-surface);
+    border: 1px solid var(--ct-border);
+}
+/* Footer */
+.ct-footer {
+    background-color: var(--ct-dark);
+    color: rgba(226, 232, 240, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ct-footer-text {
+    color: rgba(148, 163, 184, 0.9);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 380px;
+}
+
+.ct-footer-title {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.ct-footer-link {
+    color: rgba(148, 163, 184, 0.9);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+}
+
+.ct-footer-link:hover {
+    color: #38bdf8;
+}
+
+.ct-footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.ct-footer-copy {
+    color: rgba(148, 163, 184, 0.75);
+}
+
+/* Kategori Kartları */
+.ct-cat-item-card {
+    background-color: #ffffff;
+    border: 1px solid var(--ct-border) !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-cat-item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    border-color: rgba(2, 132, 199, 0.3) !important;
+}
+
+.ct-cat-item-title {
+    font-size: 1.1rem;
+    color: var(--ct-text);
+}
+
+.ct-cat-item-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.55;
+}
