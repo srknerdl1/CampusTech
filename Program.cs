@@ -1,8 +1,15 @@
+using CampusTech.Models;
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<DataContext>(options =>
+    options.UseMySQL(connectionString!));
+    
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

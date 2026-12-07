@@ -85,7 +85,7 @@ public class DevicesController : Controller
     }
     public ActionResult details(int id)
     {
-        Device urun =urunler.Where(i=>i.Id==id).FirstOrDefault();
+        Device? urun =urunler.Where(i=>i.Id==id).FirstOrDefault();
             
             return View(urun);
     }
