@@ -11,4 +11,6 @@ public class Device()
 
     public bool IsActive { get; set; }
     public bool IsFeatured { get; set; }
+    public int CategoryId { get; set; }
+    public Category Category { get; set; } = null!;
 }

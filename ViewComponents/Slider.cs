@@ -1,0 +1,19 @@
+using CampusTech.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CampusTech.ViewComponents;
+
+public class Slider : ViewComponent
+{
+    private readonly DataContext _context;
+    public Slider(DataContext context)
+    {
+        _context=context;
+    }
+
+    public IViewComponentResult Invoke()
+    {
+        var sliders=_context.Sliders.Where(i=>i.IsActive).ToList();
+        return View(sliders);
+    }
+}

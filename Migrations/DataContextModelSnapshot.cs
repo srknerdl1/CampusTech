@@ -74,6 +74,9 @@ namespace CampusTech.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .HasColumnType("longtext");
 
@@ -97,12 +100,15 @@ namespace CampusTech.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Urunler");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            CategoryId = 1,
                             Description = "Sessiz switch yapısına sahip, yazılım ve günlük çalışma odaklı kompakt mekanik klavye.",
                             ImageUrl = "1.jpg",
                             IsActive = true,
@@ -114,6 +120,7 @@ namespace CampusTech.Migrations
                         new
                         {
                             Id = 2,
+                            CategoryId = 2,
                             Description = "Geniş görüş açısı ve net görüntü kalitesi sunan, kodlama ve sunumlar için ideal monitör.",
                             ImageUrl = "2.jpg",
                             IsActive = true,
@@ -125,6 +132,7 @@ namespace CampusTech.Migrations
                         new
                         {
                             Id = 3,
+                            CategoryId = 3,
                             Description = "Kütüphane ve laboratuvar ortamında odaklanmayı destekleyen, rahat pedli kulaklık.",
                             ImageUrl = "3.jpg",
                             IsActive = true,
@@ -136,6 +144,7 @@ namespace CampusTech.Migrations
                         new
                         {
                             Id = 4,
+                            CategoryId = 1,
                             Description = "Uzun süreli kullanımda bilek yorgunluğunu azaltan, çift mod bağlantılı kablosuz mouse.",
                             ImageUrl = "4.jpg",
                             IsActive = true,
@@ -147,6 +156,7 @@ namespace CampusTech.Migrations
                         new
                         {
                             Id = 5,
+                            CategoryId = 4,
                             Description = "HDMI, USB-A ve kart okuyucu portlarını tek kablo üzerinden sunan hub adaptör.",
                             ImageUrl = "5.jpg",
                             IsActive = false,
@@ -158,6 +168,7 @@ namespace CampusTech.Migrations
                         new
                         {
                             Id = 6,
+                            CategoryId = 2,
                             Description = "Basınca duyarlı kalemiyle eskiz, diyagram ve not alma çalışmaları için grafik tablet.",
                             ImageUrl = "6.jpg",
                             IsActive = false,
@@ -166,6 +177,77 @@ namespace CampusTech.Migrations
                             Stock = 0,
                             Title = "Dijital Çizim Tableti"
                         });
+                });
+
+            modelBuilder.Entity("CampusTech.Models.Slider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Index")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Sliders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Uzun çalışma seansları için net görüntü, sessiz anahtar ve ergonomik çözümler.",
+                            ImageUrl = "slider-1.jpeg",
+                            Index = 1,
+                            IsActive = true,
+                            Title = "Kurulumlar"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Kodlama, donanım projeleri ve günlük taşınabilirlik için seçilmiş çevre birimleri.",
+                            ImageUrl = "slider-2.jpeg",
+                            Index = 2,
+                            IsActive = true,
+                            Title = "Kampüs & Laboratuvar Ekipmanları"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Çoklu ekran ve hızlı veri aktarımı için USB-C hub ve görüntüleme çözümleri.",
+                            ImageUrl = "slider-3.jpeg",
+                            Index = 3,
+                            IsActive = true,
+                            Title = "Yüksek Performanslı Bağlantı"
+                        });
+                });
+
+            modelBuilder.Entity("CampusTech.Models.Device", b =>
+                {
+                    b.HasOne("CampusTech.Models.Category", "Category")
+                        .WithMany("Devices")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("CampusTech.Models.Category", b =>
+                {
+                    b.Navigation("Devices");
                 });
 #pragma warning restore 612, 618
         }

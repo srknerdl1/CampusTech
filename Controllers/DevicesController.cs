@@ -17,15 +17,35 @@ public class DevicesController : Controller
         return View(urunler);
     }
 
-    public ActionResult List()
+    public ActionResult List(int? id)
+{
+    List<Device> urunler;
+
+    if (id != null)
     {
-        var urunler=_context.Urunler.ToList();
-        return View(urunler);
+        urunler = _context.Urunler.Where(i => i.IsActive && i.CategoryId == id).ToList();
     }
-    public ActionResult Details(int id)
+    else
     {
-        var urun =_context.Urunler.Where(i=>i.Id==id).FirstOrDefault();
-            
-            return View(urun);
+        urunler = _context.Urunler.Where(i => i.IsActive).ToList();
     }
+
+    return View(urunler);
+}
+   public ActionResult Details(int id)
+{
+    var urun = _context.Urunler.FirstOrDefault(i => i.Id == id && i.IsActive);
+
+    if (urun == null)
+    {
+        return RedirectToAction("List");
+    }
+
+    ViewData["BenzerUrunler"] = _context.Urunler
+        .Where(i => i.IsActive && i.Stock > 0 && i.CategoryId == urun.CategoryId && i.Id != urun.Id)
+        .Take(3)
+        .ToList();
+
+    return View(urun);
+}
 }

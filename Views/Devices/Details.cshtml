@@ -112,4 +112,29 @@
             </div>
         </div>
     </div>
+    @{
+    var benzerUrunler = ViewData["BenzerUrunler"] as List<Device>;
+}
+
+@if (benzerUrunler != null && benzerUrunler.Count > 0)
+{
+    <section class="mt-5 pt-4 border-top">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 class="h4 fw-bold mb-0">Benzer Cihazlar</h2>
+            <a asp-controller="Devices" asp-action="List" asp-route-id="@Model.CategoryId"
+               class="btn btn-outline-secondary btn-sm">
+                Kategorideki Tümünü Gör
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in benzerUrunler)
+            {
+                <div class="col-md-6 col-lg-4">
+                    @await Html.PartialAsync("Partials/_DeviceCard", item)
+                </div>
+            }
+        </div>
+    </section>
+}
 </div>

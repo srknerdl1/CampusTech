@@ -8,12 +8,42 @@ public class DataContext : DbContext
     {
         
     }
+    public DbSet<Slider> Sliders { get; set; }
    public DbSet<Device> Urunler { get; set; }
    public DbSet<Category> Kategoriler { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Slider>().HasData(
+            new Slider{
+        Id = 1,
+        Title = "Kurulumlar",
+        Description = "Uzun çalışma seansları için net görüntü, sessiz anahtar ve ergonomik çözümler.",
+        ImageUrl = "slider-1.jpeg",
+        Index = 1,
+        IsActive = true
+    },
+    new Slider
+    {
+        Id = 2,
+        Title = "Kampüs & Laboratuvar Ekipmanları",
+        Description = "Kodlama, donanım projeleri ve günlük taşınabilirlik için seçilmiş çevre birimleri.",
+        ImageUrl = "slider-2.jpeg",
+        Index = 2,
+        IsActive = true
+    },
+    new Slider
+    {
+        Id = 3,
+        Title = "Yüksek Performanslı Bağlantı",
+        Description = "Çoklu ekran ve hızlı veri aktarımı için USB-C hub ve görüntüleme çözümleri.",
+        ImageUrl = "slider-3.jpeg",
+        Index = 3,
+        IsActive = true
+    }
+        );
 
         modelBuilder.Entity<Device>().HasData(
            
@@ -26,7 +56,8 @@ public class DataContext : DbContext
         ImageUrl = "1.jpg",
         Stock = 14,
         IsActive = true,
-        IsFeatured = true
+        IsFeatured = true,
+        CategoryId=1
     },
     new Device
     {
@@ -37,7 +68,8 @@ public class DataContext : DbContext
         ImageUrl = "2.jpg",
         Stock = 6,
         IsActive = true,
-        IsFeatured = true
+        IsFeatured = true,
+        CategoryId=2
     },
     new Device
     {
@@ -48,7 +80,8 @@ public class DataContext : DbContext
         ImageUrl = "3.jpg",
         Stock = 8,
         IsActive = true,
-        IsFeatured = false
+        IsFeatured = false,
+        CategoryId=3
     },
      new Device
     {
@@ -59,7 +92,8 @@ public class DataContext : DbContext
         ImageUrl = "4.jpg",
         Stock = 20,
         IsActive = true,
-        IsFeatured = false
+        IsFeatured = false,
+        CategoryId=1
     },
     new Device {
         Id = 5,
@@ -69,7 +103,8 @@ public class DataContext : DbContext
         ImageUrl = "5.jpg",
         Stock = 0,
         IsActive = false,
-        IsFeatured = true
+        IsFeatured = true,
+        CategoryId=4
     },
     new Device
     {
@@ -80,7 +115,8 @@ public class DataContext : DbContext
         ImageUrl = "6.jpg",
         Stock = 0,
         IsActive = false,
-        IsFeatured = false
+        IsFeatured = false,
+        CategoryId=2
     }
 
             
