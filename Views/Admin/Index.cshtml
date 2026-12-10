@@ -1,0 +1,127 @@
+@model List<Device>
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Yönetim Paneli</h1>
+        <p class="text-muted small mb-0">Katalog içeriklerini, kategorileri ve ana sayfa slaytlarını buradan yönetebilirsiniz.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Devices" asp-action="Create" class="btn ct-btn-accent px-3 fw-semibold">
+            + Yeni Cihaz
+        </a>
+        <a asp-controller="Categories" asp-action="Create" class="btn ct-btn-outline px-3 fw-medium">
+            + Yeni Kategori
+        </a>
+    </div>
+</div>
+
+<!-- Özet İstatistik Kartları -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="ct-stat-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-muted small fw-semibold">Toplam Cihaz</span>
+                <span class="ct-stat-badge">Katalog</span>
+            </div>
+            <div class="h2 fw-bold mb-0">@ViewData["ToplamCihaz"]</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ct-stat-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-muted small fw-semibold">Yayındaki Cihazlar</span>
+                <span class="ct-stat-badge text-success bg-success-subtle">Aktif</span>
+            </div>
+            <div class="h2 fw-bold text-success mb-0">@ViewData["AktifCihaz"]</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ct-stat-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-muted small fw-semibold">Kategoriler</span>
+                <span class="ct-stat-badge">Grup</span>
+            </div>
+            <div class="h2 fw-bold text-primary mb-0">@ViewData["ToplamKategori"]</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ct-stat-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="text-muted small fw-semibold">Slider Sayısı</span>
+                <span class="ct-stat-badge">Vitrin</span>
+            </div>
+            <div class="h2 fw-bold mb-0">@ViewData["ToplamSlider"]</div>
+        </div>
+    </div>
+</div>
+
+<!-- Son Eklenen Cihazlar Tablosu -->
+<div class="ct-admin-card overflow-hidden">
+    <div class="bg-white px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+        <h2 class="h6 fw-bold mb-0">Son Eklenen Cihazlar</h2>
+        <a asp-controller="Devices" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-3">
+            Tüm Cihazları Yönet
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle ct-admin-table mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4" style="width: 70px;">ID</th>
+                    <th style="width: 80px;">Görsel</th>
+                    <th>Cihaz Adı</th>
+                    <th>Kategori Adı</th>
+                    <th style="width: 130px;">Fiyat</th>
+                    <th style="width: 120px;">Stok</th>
+                    <th style="width: 110px;">Durum</th>
+                    <th class="text-end pe-4" style="width: 130px;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-semibold text-muted">#@item.Id</td>
+                        <td>
+                            <div class="ct-admin-thumb-box">
+                                <img src="~/img/@item.ImageUrl" alt="@item.Title" class="ct-admin-thumb">
+                            </div>
+                        </td>
+                        <td class="fw-semibold">@item.Title</td>
+                         <td class="fw-medium">@(item.Category?.Name ?? "Belirtilmemiş")</td>
+                        <td class="fw-medium">@item.Price.ToString("N0") ₺</td>
+                        <td>
+                            @if (item.Stock > 0)
+                            {
+                                <span class="badge bg-success-subtle text-success-emphasis rounded-pill px-2 py-1">@item.Stock adet</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-subtle text-danger-emphasis rounded-pill px-2 py-1">Tükendi</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill px-2 py-1">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-2 py-1">Pasif</span>
+                            }
+                        </td>
+                        <td class="text-end pe-4">
+                            <a asp-controller="Devices" asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-secondary rounded-3" target="_blank">
+                                Sitede Gör
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

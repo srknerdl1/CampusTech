@@ -6,8 +6,8 @@
 {
     if(device.IsActive && device.Stock>0)
     {
-    <div class="col-4">
-    @await Html.PartialAsync("Partials/_DeviceCard",device)
+    <div class="col-4 mb-3">
+    @await Html.PartialAsync("Partials/Site/_DeviceCard",device)
     </div>
     }
 }

@@ -26,4 +26,23 @@ public class CategoriesController : Controller
         var kategori=_context.Kategoriler.Where(i=>i.Id==id).FirstOrDefault();
         return View(kategori);
     }
+
+    public ActionResult Create()
+    {
+        return View();
+    }
+    
+    [HttpPost]
+    public ActionResult Create(string kategoriAdi,string kategoriAciklama,bool kategoriAktifmi)
+    {
+        var entity =new Category{
+          Name=kategoriAdi,
+          Description=kategoriAciklama,
+          IsActive=kategoriAktifmi
+        };
+
+        _context.Kategoriler.Add(entity);
+        _context.SaveChanges();
+        return RedirectToAction("Index");
+    }
 }

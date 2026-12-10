@@ -17,19 +17,22 @@ public class DevicesController : Controller
         return View(urunler);
     }
 
-    public ActionResult List(int? id)
+    public ActionResult List(int? id ,string? q)
 {
-    List<Device> urunler;
+    var urunler=_context.Urunler.Where(i=>i.IsActive).ToList();
 
     if (id != null)
     {
-        urunler = _context.Urunler.Where(i => i.IsActive && i.CategoryId == id).ToList();
+        urunler = urunler.Where(i =>i.CategoryId == id).ToList();
     }
-    else
+    if(!string.IsNullOrEmpty(q))
     {
-        urunler = _context.Urunler.Where(i => i.IsActive).ToList();
+        urunler = urunler.Where(i =>
+            (i.Title != null && i.Title.ToLower().Contains(q.ToLower())) ||
+            (i.Description != null && i.Description.ToLower().Contains(q.ToLower()))
+        ).ToList();
     }
-
+    ViewData["q"]=q;
     return View(urunler);
 }
    public ActionResult Details(int id)
@@ -48,4 +51,33 @@ public class DevicesController : Controller
 
     return View(urun);
 }
+
+public ActionResult Create()
+    {
+        ViewData["kategoriler"]=_context.Kategoriler.ToList();
+        return View();
+    }
+
+    [HttpPost]
+    public ActionResult Create(string urunAdi,int kategoriId,double urunFiyat,int urunStok,string urunUrl,string urunAciklama,bool urunOneCiksinmi,bool urunAktifmi)
+    {
+        
+           
+         var entity= new Device
+         {
+           Title=urunAdi,
+           CategoryId=kategoriId,
+           Price=urunFiyat,
+           Stock=urunStok,
+           ImageUrl=urunUrl,
+           Description=urunAciklama,
+           IsFeatured=urunOneCiksinmi,
+           IsActive=urunAktifmi  
+         };
+
+        _context.Urunler.Add(entity);
+        _context.SaveChanges();
+
+        return RedirectToAction("Index");
+    }
 }

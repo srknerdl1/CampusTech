@@ -89,8 +89,8 @@ namespace CampusTech.Migrations
                     b.Property<bool>("IsFeatured")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int>("Price")
-                        .HasColumnType("int");
+                    b.Property<double>("Price")
+                        .HasColumnType("double");
 
                     b.Property<int>("Stock")
                         .HasColumnType("int");
@@ -113,7 +113,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "1.jpg",
                             IsActive = true,
                             IsFeatured = true,
-                            Price = 2450,
+                            Price = 2450.0,
                             Stock = 14,
                             Title = "Mekanik Klavye (TKL)"
                         },
@@ -125,7 +125,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "2.jpg",
                             IsActive = true,
                             IsFeatured = true,
-                            Price = 7800,
+                            Price = 7800.0,
                             Stock = 6,
                             Title = "27 inç IPS Monitör"
                         },
@@ -137,7 +137,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "3.jpg",
                             IsActive = true,
                             IsFeatured = false,
-                            Price = 3200,
+                            Price = 3200.0,
                             Stock = 8,
                             Title = "Stüdyo Kulak Üstü Kulaklık"
                         },
@@ -149,7 +149,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "4.jpg",
                             IsActive = true,
                             IsFeatured = false,
-                            Price = 1650,
+                            Price = 1650.0,
                             Stock = 20,
                             Title = "Kablosuz Ergonomik Mouse"
                         },
@@ -161,7 +161,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "5.jpg",
                             IsActive = false,
                             IsFeatured = true,
-                            Price = 1900,
+                            Price = 1900.0,
                             Stock = 0,
                             Title = "USB-C Çoklu Bağlantı İstasyonu"
                         },
@@ -173,7 +173,7 @@ namespace CampusTech.Migrations
                             ImageUrl = "6.jpg",
                             IsActive = false,
                             IsFeatured = false,
-                            Price = 4100,
+                            Price = 4100.0,
                             Stock = 0,
                             Title = "Dijital Çizim Tableti"
                         });

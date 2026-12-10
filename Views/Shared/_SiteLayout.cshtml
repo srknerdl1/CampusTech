@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 
     <title>Document</title>
     
 </head>
 <body>
     <header class="ct-navbar-wrap sticky-top">
-        @await Html.PartialAsync("Partials/_navbar")
+        @await Html.PartialAsync("Partials/Site/_navbar")
     </header>
     <section>
         @await RenderSectionAsync("HeroSlider", required: false)
@@ -20,7 +20,7 @@
         @RenderBody()
     </main>
    <footer>
-       @await Html.PartialAsync("Partials/_footer")
+       @await Html.PartialAsync("Partials/Site/_footer")
    </footer>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>

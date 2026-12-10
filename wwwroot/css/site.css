@@ -69,6 +69,52 @@ body {
     transform: translateY(-1px);
 }
 
+/* Navbar Arama & Üyelik Elemanları */
+.ct-nav-search .ct-search-input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    min-width: 190px;
+    border-radius: 8px;
+}
+
+.ct-nav-search .ct-search-input::placeholder {
+    color: rgba(226, 232, 240, 0.55);
+}
+
+.ct-nav-search .ct-search-input:focus {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.ct-nav-search .ct-search-btn {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-nav-search .ct-search-btn:hover {
+    background-color: var(--ct-accent);
+    border-color: var(--ct-accent);
+    color: #ffffff;
+}
+
+.ct-auth-btn {
+    border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.25);
+    color: rgba(226, 232, 240, 0.92);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ct-auth-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
 /* Hero Slider */
 .ct-hero-carousel {
     background-color: var(--ct-dark);
@@ -192,8 +238,6 @@ body {
     color: var(--ct-accent);
     transform: translateX(2px);
 }
-
-
 
 /* Ürün Kartları */
 .ct-device-card {
@@ -323,6 +367,7 @@ body {
     background-color: var(--ct-surface);
     border: 1px solid var(--ct-border);
 }
+
 /* Footer */
 .ct-footer {
     background-color: var(--ct-dark);

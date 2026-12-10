@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg navbar-dark ct-admin-navbar sticky-top">
+    <div class="container-fluid px-lg-4 py-1">
+        <a class="navbar-brand ct-brand fw-bold d-flex align-items-center gap-2"
+           asp-controller="Admin" asp-action="Index">
+            <span class="ct-brand-badge">CT</span>
+            <span>CampusTech</span>
+            <span class="ct-admin-pill">Admin</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#adminNavbar"
+                aria-controls="adminNavbar" aria-expanded="false" aria-label="Menüyü aç/kapat">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link ct-nav-link" asp-controller="Admin" asp-action="Index">
+                        Panel Özeti
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ct-nav-link" asp-controller="Devices" asp-action="Index">
+                        Cihazlar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ct-nav-link" asp-controller="Categories" asp-action="Index">
+                        Kategoriler
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ct-nav-link" asp-controller="Admin" asp-action="Index">
+                        Slider
+                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-outline-light btn-sm px-3 rounded-3"
+                   asp-controller="Home" asp-action="Index" target="_blank">
+                    Siteyi Gör ↗
+                </a>
+                <a href="#" class="btn btn-outline-danger btn-sm px-3 rounded-3">
+                    Çıkış Yap
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,7 +1,7 @@
 @model List<Device>
 
 @section HeroSlider {
-    @await Html.PartialAsync("Partials/_HeroSlider")
+    @await Html.PartialAsync("Partials/Site/_HeroSlider")
 }
 
 <div class="my-4">
@@ -11,7 +11,7 @@
         @foreach (Device device in Model)
         {
             <div class="col-md-4">
-                @await Html.PartialAsync("Partials/_DeviceCard", device)
+                @await Html.PartialAsync("Partials/Site/_DeviceCard", device)
             </div>
         }
     </div>

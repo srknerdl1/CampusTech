@@ -1,10 +1,25 @@
 @model List<Device>
-<h1>Devices/list</h1>
+<h1 class="h3 fw-bold mb-4">Cihazlar</h1>
 <div class="row g-4">
-@foreach(Device device in Model)
+    @if (Model.Count == 0)
+{
+    <div class="alert alert-light border text-center py-5 rounded-4">
+        <h2 class="h5 fw-bold mb-2">Aradığınız kriterlere uygun cihaz bulunamadı.</h2>
+        <p class="text-muted mb-3">Farklı bir anahtar kelime deneyebilir veya tüm cihazları inceleyebilirsiniz.</p>
+        <a asp-controller="Devices" asp-action="List" asp-route-id="" class="btn ct-btn-accent px-4">
+            Tüm Cihazları Göster
+        </a>
+    </div>
+}
+    else
+    {
+        
+    
+    @foreach(Device device in Model)
 {
     <div class="col-4">
-    @await Html.PartialAsync("Partials/_DeviceCard",device)
+    @await Html.PartialAsync("Partials/Site/_DeviceCard",device)
     </div>
+}
 }
 </div>

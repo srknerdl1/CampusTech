@@ -1,0 +1,106 @@
+@{
+    Layout ="_AdminLayout";
+}
+
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <!-- Üst Başlık ve Geri Dön Butonu -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Yeni Cihaz Ekle</h1>
+                <p class="text-muted small mb-0">Katalogda yayınlanacak yeni bir teknoloji ürünü oluşturun.</p>
+            </div>
+            <a asp-controller="Admin" asp-action="Index" class="btn ct-btn-outline px-3 fw-medium">
+                &lsaquo; Geri Dön
+            </a>
+        </div>
+
+        <!-- Form Kartı -->
+        <div class="ct-admin-card ct-form-card p-4 p-lg-5">
+            <form method="post">
+                <div class="row g-3">
+                    <!-- Cihaz Adı (Title) -->
+                    <div class="col-md-8">
+                        <label class="form-label">Cihaz Adı</label>
+                        <input type="text" name="urunAdi" class="form-control" placeholder="Örn: Mekanik Gaming Klavye">
+                    </div>
+
+                    <!-- Kategori Seçimi (CategoryId) -->
+                    <div class="col-md-4">
+                        <label class="form-label">Kategori</label>
+                        <select name="kategoriId" class="form-select">
+                            <option value="">Kategori Seçiniz</option>
+                            @foreach(var kategori in (List<Category>)ViewData["kategoriler"])
+                                {
+                                    <option value="@kategori.Id">@kategori.Name</option>
+                                }
+                                
+                            <!-- Kategorileri buraya döngüyle ekleyebilirsin -->
+                        </select>
+                    </div>
+
+                    <!-- Fiyat (Price) -->
+                    <div class="col-md-4">
+                        <label class="form-label">Fiyat (₺)</label>
+                        <input type="number" name="urunFiyat" step="0.01" min="0" class="form-control" placeholder="0.00">
+                    </div>
+
+                    <!-- Stok Adedi (Stock) -->
+                    <div class="col-md-4">
+                        <label class="form-label">Stok Adedi</label>
+                        <input type="number" name="urunStok" min="0" class="form-control" placeholder="0">
+                    </div>
+
+                    <!-- Görsel Dosya Adı (ImageUrl) -->
+                    <div class="col-md-4">
+                        <label class="form-label">Görsel Dosya Adı</label>
+                        <input type="text" name="urunUrl" class="form-control" placeholder="Örn: klavye.png">
+                    </div>
+
+                    <!-- Açıklama (Description) -->
+                    <div class="col-12">
+                        <label class="form-label">Açıklama</label>
+                        <textarea name="urunaciklama" class="form-control" rows="4" placeholder="Cihazın teknik özelliklerini ve detaylarını yazın..."></textarea>
+                    </div>
+
+                    <!-- Öne Çıkan Ürün (IsFeatured) -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between h-100">
+                            <div>
+                                <label class="form-check-label fw-semibold d-block mb-0">Öne Çıkan Cihaz</label>
+                                <small class="text-muted">Ana sayfa vitrininde rozetle öne çıkarılır.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input" name="urunOneCiksinmi" value="true" type="checkbox" role="switch" style="width: 2.6em; height: 1.35em;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yayın Durumu (IsActive) -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between h-100">
+                            <div>
+                                <label class="form-check-label fw-semibold d-block mb-0">Yayında (Aktif)</label>
+                                <small class="text-muted">Aktif cihazlar katalogda listelenir.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input name="urunAktifmi"class="form-check-input"  type="checkbox" role="switch" value="true" style="width: 2.6em; height: 1.35em;" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kaydet / İptal Butonları -->
+                <div class="pt-4 mt-4 border-top d-flex justify-content-end gap-2">
+                    <a asp-controller="Admin" asp-action="Index" class="btn ct-btn-outline px-4 fw-medium">
+                        İptal
+                    </a>
+                    <button type="submit" class="btn ct-btn-accent px-4 fw-semibold">
+                        Cihazı Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
