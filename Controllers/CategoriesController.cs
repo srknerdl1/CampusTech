@@ -1,5 +1,6 @@
 using CampusTech.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace CampusTech.Controllers;
 
@@ -13,7 +14,13 @@ public class CategoriesController : Controller
    }
     public ActionResult Index()
     {
-        var kategoriler=_context.Kategoriler.ToList();
+        var kategoriler=_context.Kategoriler.Select(i=> new CategoryGetModel
+        {
+            Id=i.Id,
+            Name=i.Name,
+            IsActive=i.IsActive,
+            DeviceCount=i.Devices.Count()
+        }).ToList();
         return View(kategoriler);
     }
     
@@ -33,16 +40,60 @@ public class CategoriesController : Controller
     }
     
     [HttpPost]
-    public ActionResult Create(string kategoriAdi,string kategoriAciklama,bool kategoriAktifmi)
+    public ActionResult Create(CategoryCreateModel model)
     {
-        var entity =new Category{
-          Name=kategoriAdi,
-          Description=kategoriAciklama,
-          IsActive=kategoriAktifmi
+        if (ModelState.IsValid)
+        {
+            var entity =new Category{
+          Name=model.Name,
+          Description=model.Description,
+          IsActive=model.IsActive
         };
 
         _context.Kategoriler.Add(entity);
         _context.SaveChanges();
         return RedirectToAction("Index");
+        }
+        return View(model);
+          
+    }
+
+    public ActionResult Edit(int id)
+    {
+        var entity=_context.Kategoriler.Select(i=> new CategoryEditModel
+        {
+            Id=i.Id,
+            Name=i.Name!,
+            Description=i.Description,
+            IsActive=i.IsActive
+        }).FirstOrDefault(i=>i.Id==id);
+        return View(entity);
+    }
+
+    [HttpPost]
+     public ActionResult Edit(int id,CategoryEditModel model)
+    {
+        if (id != model.Id)
+        {
+            return NotFound();
+        }
+        if (ModelState.IsValid)
+        {
+              var entity=_context.Kategoriler.FirstOrDefault(i=>i.Id==model.Id);
+              if(entity!=null)
+            {
+            entity.Name=model.Name;
+            entity.Description=model.Description;
+            entity.IsActive=model.IsActive;
+
+            _context.SaveChanges();
+            
+            TempData["kategoriMesaj"]= $"{entity.Name} kategorisi güncellendi.";
+            return RedirectToAction("Index");
+            }
+        }
+
+      
+        return View(model);
     }
 }

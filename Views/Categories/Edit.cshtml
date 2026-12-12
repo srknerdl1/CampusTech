@@ -1,0 +1,59 @@
+@model CategoryEditModel
+@{
+ Layout="_AdminLayout";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Üst Başlık ve Geri Dön Butonu -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Kategori Güncelle</h1>
+                <p class="text-muted small mb-0">Katalog cihazlarını gruplamak için yeni bir kategori oluşturun.</p>
+            </div>
+            <a asp-controller="Categories" asp-action="Index" class="btn ct-btn-outline px-3 fw-medium">
+                &lsaquo; Kategorilere Dön
+            </a>
+        </div>
+
+        <!-- Form Kartı -->
+        <div class="ct-admin-card ct-form-card p-4 p-lg-5">
+            <form method="post" asp-controller="Categories" asp-action="Edit">
+                <input type="hidden" name="Id" value="@Model.Id">
+                <!-- Kategori Adı (Name) -->
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Name"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Örn: Klavye & Mouse">
+                    <span class="text-danger small" asp-validation-for="Name"></span>
+                </div>
+
+                <!-- Açıklama (Description) -->
+                <div class="mb-4">
+                    <label class="form-label"asp-for="Description"></label>
+                    <textarea class="form-control" asp-for="Description" rows="4" placeholder="Kategori içeriği hakkında kısa bir açıklama yazın..."></textarea>
+                    <span class="text-danger small" asp-validation-for="Description"></span>
+                </div>
+
+                <!-- Yayın Durumu (IsActive) -->
+                <div class="mb-4 p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between">
+                    <div>
+                        <label class="form-check-label fw-semibold d-block mb-0"asp-for="IsActive"></label>
+                        <small class="text-muted">Aktif kategoriler site menüsünde ve vitrinde görünür.</small>
+                    </div>
+                    <div class="form-check form-switch m-0">
+                    <input class="form-check-input" asp-for="IsActive" role="switch" style="width: 2.6em; height: 1.35em;">
+                    </div>
+                </div>
+
+                <!-- Kaydet / İptal Butonları -->
+                <div class="pt-3 border-top d-flex justify-content-end gap-2">
+                    <a asp-controller="Admin" asp-action="Index" class="btn ct-btn-outline px-4 fw-medium">
+                        İptal
+                    </a>
+                    <button type="submit" class="btn ct-btn-accent px-4 fw-semibold">
+                        Kategoriyi Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,31 +1,30 @@
 @model List<Category>
 <div class="col-lg-4">
-                <aside class="ct-cat-card">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
-                            <h2 class="h5 fw-bold mb-0">Kategoriler</h2>
-                            <span class="badge rounded-pill ct-cat-pill">Hızlı Seçim</span>
-                        </div>
+    <aside class="ct-cat-card">
+        <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom flex-shrink-0">
+            <h2 class="h5 fw-bold mb-0">Kategoriler</h2>
+            <span class="badge rounded-pill ct-cat-pill">Hızlı Seçim</span>
+        </div>
 
-                        
-                            
-                        
-                        <div class="d-flex flex-column gap-2">
-                            @foreach(Category kategori in Model){
-                            <a asp-controller="Devices"asp-action="List"asp-route-id="@kategori.Id" class="ct-cat-link">
-                                <span>@kategori.Name</span>
-                                <span class="ct-cat-chevron">&rsaquo;</span>
-                            </a>
-                            }
+        <div class="ct-cat-scroll d-flex flex-column gap-2 flex-grow-1">
+            @foreach (Category kategori in Model)
+            {
+                <a asp-controller="Devices" asp-action="List" asp-route-id="@kategori.Id" class="ct-cat-link">
+                    <span>@kategori.Name</span>
+                    <span class="ct-cat-chevron">&rsaquo;</span>
+                </a>
+            }
+        </div>
 
-                        </div>
-                    </div>
-
-                    <div class="pt-3 mt-4 border-top">
-                        <a asp-controller="Devices" asp-action="List"
-                           class="btn btn-outline-secondary w-100 py-2 fw-medium rounded-3">
-                            Tüm Cihazları Gör
-                        </a>
-                    </div>
-                </aside>
-            </div>
+        <div class="pt-3 mt-3 border-top flex-shrink-0 d-flex gap-2">
+            <a asp-controller="Categories" asp-action="List"
+               class="btn ct-btn-accent flex-fill py-2 fw-medium rounded-3 btn-sm">
+                Tüm Kategoriler
+            </a>
+            <a asp-controller="Devices" asp-action="List"
+               class="btn btn-outline-secondary flex-fill py-2 fw-medium rounded-3 btn-sm">
+                Tüm Cihazlar
+            </a>
+        </div>
+    </aside>
+</div>

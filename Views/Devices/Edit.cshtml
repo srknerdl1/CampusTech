@@ -1,0 +1,123 @@
+@model DeviceEditModel
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <!-- Üst Başlık ve Geri Dön Butonu -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Cihaz Güncelle</h1>
+                <p class="text-muted small mb-0">Mevcut cihaz bilgilerini ve görselini güncelleyin.</p>
+            </div>
+            <a asp-controller="Devices" asp-action="Index" class="btn ct-btn-outline px-3 fw-medium">
+                &lsaquo; Geri Dön
+            </a>
+        </div>
+
+        <!-- Form Kartı -->
+        <div class="ct-admin-card ct-form-card p-4 p-lg-5">
+            <form method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id">
+                <input type="hidden" asp-for="ImageUrl">
+
+                <div class="row g-3">
+                    <!-- Cihaz Adı (Title) -->
+                    <div class="col-md-8">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Örn: Mekanik Gaming Klavye">
+                        <span class="text-danger small" asp-validation-for="Title"></span>
+                    </div>
+
+                    <!-- Kategori Seçimi (CategoryId) -->
+                    <div class="col-md-4">
+                        <label asp-for="CategoryId" class="form-label"></label>
+                        <select asp-for="CategoryId" class="form-select">
+                            <option value="">Kategori Seçiniz</option>
+                            @foreach (var kategori in ViewBag.kategoriler)
+                            {
+                                <option value="@kategori.Id">@kategori.Name</option>
+                            }
+                        </select>
+                        <span class="text-danger small" asp-validation-for="CategoryId"></span>
+                    </div>
+
+                    <!-- Fiyat (Price) -->
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" step="0.01" min="0" class="form-control" placeholder="0.00">
+                        <span class="text-danger small" asp-validation-for="Price"></span>
+                    </div>
+
+                    <!-- Stok Adedi (Stock) -->
+                    <div class="col-md-6">
+                        <label asp-for="Stock" class="form-label"></label>
+                        <input asp-for="Stock" min="0" class="form-control" placeholder="0">
+                        <span class="text-danger small" asp-validation-for="Stock"></span>
+                    </div>
+
+                    <!-- Mevcut Görsel ve Yeni Görsel Yükleme -->
+                    <div class="col-12">
+                        <div class="p-3 rounded-3 bg-light border d-flex flex-wrap align-items-center gap-3">
+                            <div>
+                                <img src="~/img/@(string.IsNullOrEmpty(Model.ImageUrl) ? "default.png" : Model.ImageUrl)"
+                                     alt="@Model.Title"
+                                     class="rounded border bg-white"
+                                     style="width: 72px; height: 72px; object-fit: cover;">
+                            </div>
+                            <div class="flex-grow-1">
+                                <label asp-for="ImageFile" class="form-label fw-semibold mb-1"></label>
+                                <input asp-for="ImageFile" type="file" accept="image/*" class="form-control">
+                                <small class="text-muted d-block mt-1">Değiştirmek istemiyorsanız boş bırakın. Mevcut dosya: <strong>@Model.ImageUrl</strong></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Açıklama (Description) -->
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Cihazın teknik özelliklerini ve detaylarını yazın..."></textarea>
+                        <span class="text-danger small" asp-validation-for="Description"></span>
+                    </div>
+
+                    <!-- Öne Çıkan Ürün (IsFeatured) -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between h-100">
+                            <div>
+                                <label asp-for="IsFeatured" class="form-check-label fw-semibold d-block mb-0"></label>
+                                <small class="text-muted">Ana sayfa vitrininde rozetle öne çıkarılır.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input" asp-for="IsFeatured" role="switch" style="width: 2.6em; height: 1.35em;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yayın Durumu (IsActive) -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between h-100">
+                            <div>
+                                <label asp-for="IsActive" class="form-check-label fw-semibold d-block mb-0"></label>
+                                <small class="text-muted">Aktif cihazlar katalogda listelenir.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input asp-for="IsActive" class="form-check-input" role="switch" style="width: 2.6em; height: 1.35em;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kaydet / İptal Butonları -->
+                <div class="pt-4 mt-4 border-top d-flex justify-content-end gap-2">
+                    <a asp-controller="Devices" asp-action="Index" class="btn ct-btn-outline px-4 fw-medium">
+                        İptal
+                    </a>
+                    <button type="submit" class="btn ct-btn-accent px-4 fw-semibold">
+                        Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
