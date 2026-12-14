@@ -12,7 +12,17 @@
         + Yeni Cihaz Ekle
     </a>
 </div>
-
+<form method="get" asp-controller="Devices" asp-action="Index" class="row g-2 align-items-center mb-3">
+    <div class="col-sm-6 col-md-4 col-lg-3">
+        <select name="kategori" asp-items="ViewBag.kategoriler" class="form-select">
+            <option value="">Tüm Kategoriler</option>
+        </select>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        <button type="submit" class="btn ct-btn-accent px-3 fw-medium">Filtrele</button>
+        <a asp-controller="Devices" asp-action="Index" class="btn ct-btn-outline px-3 fw-medium">Sıfırla</a>
+    </div>
+</form>
 <div class="ct-admin-card p-0 overflow-hidden">
     @if (Model.Count == 0)
     {

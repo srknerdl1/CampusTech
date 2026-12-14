@@ -1,6 +1,6 @@
 using CampusTech.Models;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Mvc.Rendering;
 namespace CampusTech.Controllers;
 
 public class DevicesController : Controller
@@ -12,21 +12,31 @@ public class DevicesController : Controller
         _context = context;
     }
 
-    public ActionResult Index()
+   public ActionResult Index(int? kategori)
+{
+    var query = _context.Urunler.AsQueryable();
+
+    if (kategori != null)
     {
-        var urunler = _context.Urunler.OrderBy(i => i.Id).Select(i => new DeviceGetModel
-        {
-            Id = i.Id,
-            Title = i.Title,
-            CategoryName = i.Category.Name,
-            Price = i.Price,
-            Stock = i.Stock,
-            ImageUrl = i.ImageUrl,
-            IsActive = i.IsActive
-        })
-        .ToList();
-        return View(urunler);
+        query = query.Where(i => i.CategoryId == kategori);
     }
+
+    var urunler = query.OrderBy(i => i.Id).Select(i => new DeviceGetModel
+    {
+        Id = i.Id,
+        Title = i.Title!,
+        CategoryName = i.Category.Name!,
+        Price = i.Price,
+        Stock = i.Stock,
+        ImageUrl = i.ImageUrl,
+        IsActive = i.IsActive
+    })
+    .ToList();
+
+    ViewBag.kategoriler = new SelectList(_context.Kategoriler.ToList(), "Id", "Name", kategori);
+
+    return View(urunler);
+}
 
     public ActionResult List(int? id, string? q)
     {
@@ -180,4 +190,53 @@ public class DevicesController : Controller
         ViewBag.kategoriler = _context.Kategoriler.ToList();
         return View(model);
     }
+
+
+public ActionResult Delete(int? id)
+{
+    if (id == null)
+    {
+        return RedirectToAction("Index");
+    }
+
+    var entity = _context.Urunler.FirstOrDefault(i => i.Id == id);
+
+    if (entity != null)
+    {
+        return View(entity);
+    }
+
+    return RedirectToAction("Index");
+}
+
+[HttpPost]
+public ActionResult DeleteConfirm(int? id)
+{
+    if (id == null)
+    {
+        return RedirectToAction("Index");
+    }
+
+    var entity = _context.Urunler.FirstOrDefault(i => i.Id == id);
+
+    if (entity != null)
+    {
+        // // Ürüne ait görsel varsa wwwroot/img klasöründen de temizler
+        // if (!string.IsNullOrEmpty(entity.ImageUrl))
+        // {
+        //     var imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img", entity.ImageUrl);
+        //     if (System.IO.File.Exists(imagePath))
+        //     {
+        //         System.IO.File.Delete(imagePath);
+        //     }
+        // }
+
+        _context.Urunler.Remove(entity);
+        _context.SaveChanges();
+
+        TempData["urunMesaj"] = $"{entity.Title} cihazı silindi.";
+    }
+
+    return RedirectToAction("Index");
+}
 }

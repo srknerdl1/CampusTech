@@ -1,0 +1,82 @@
+@model List<SliderGetModel>
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Slider Yönetimi</h1>
+        <p class="text-muted small mb-0">Ana sayfa vitrininde dönen kampanya ve duyuru görsellerini yönetin.</p>
+    </div>
+    <a asp-controller="Sliders" asp-action="Create" class="btn ct-btn-accent px-4 fw-semibold">
+        + Yeni Slider Ekle
+    </a>
+</div>
+
+@if (TempData["sliderMesaj"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
+        @TempData["sliderMesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+<div class="ct-admin-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 80px;">Sıra</th>
+                    <th style="width: 120px;">Görsel</th>
+                    <th>Başlık</th>
+                    <th style="width: 120px;">Durum</th>
+                    <th class="text-end" style="width: 170px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Henüz slider eklenmemiş.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">#@item.Index</td>
+                            <td>
+                                <img src="~/img/@(string.IsNullOrEmpty(item.ImageUrl) ? "default.png" : item.ImageUrl)"
+                                     alt="@item.Title"
+                                     class="rounded border bg-white"
+                                     style="width: 96px; height: 54px; object-fit: cover;">
+                            </td>
+                            <td class="fw-medium">@item.Title</td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Pasif</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a asp-controller="Sliders" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                        Düzenle
+                                    </a>
+                                    <a asp-controller="Sliders" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                        Sil
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
