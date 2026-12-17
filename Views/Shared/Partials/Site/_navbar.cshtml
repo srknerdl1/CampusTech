@@ -1,13 +1,11 @@
 <nav class="navbar navbar-expand-lg navbar-dark ct-navbar sticky-top">
     <div class="container py-1">
-        <!-- Marka Logosu -->
         <a class="navbar-brand ct-brand fw-bold d-flex align-items-center gap-2"
            asp-controller="Home" asp-action="Index">
             <span class="ct-brand-badge">CT</span>
             <span>CampusTech</span>
         </a>
 
-        <!-- Mobil Menü Butonu -->
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#campusNavbar"
                 aria-controls="campusNavbar" aria-expanded="false" aria-label="Menüyü aç/kapat">
@@ -15,7 +13,6 @@
         </button>
 
         <div class="collapse navbar-collapse" id="campusNavbar">
-            <!-- Sol: Ana Navigasyon Linkleri -->
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
                 <li class="nav-item">
                     <a class="nav-link ct-nav-link" asp-controller="Home" asp-action="Index">
@@ -34,9 +31,7 @@
                 </li>
             </ul>
 
-            <!-- Sağ: Arama Formu + Üyelik Butonları -->
             <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
-                <!-- GET Arama Formu -->
                 <form method="get" asp-controller="Devices" asp-action="List"
                       class="d-flex align-items-center gap-1 ct-nav-search">
                     <input type="search"
@@ -52,29 +47,35 @@
 
                 <div class="vr d-none d-lg-block text-secondary mx-1"></div>
 
-                <!-- Misafir Kullanıcı Görünümü (Şimdilik Tasarım Amaçlı) -->
-                <div class="d-flex align-items-center gap-2">
-                    <a href="#" class="btn btn-outline-light btn-sm px-3 fw-medium ct-auth-btn">
-                        Giriş Yap
-                    </a>
-                    <a href="#" class="btn ct-btn-accent btn-sm px-3 fw-semibold">
-                        Kaydol
-                    </a>
-                </div>
-
-                @* Üyelik (Authentication) eklendiğinde aktif edilecek görünüm:
-                <div class="dropdown">
-                    <button class="btn btn-outline-light btn-sm dropdown-toggle px-3" type="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                        Hesabım
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="#">Çıkış Yap</a></li>
-                    </ul>
-                </div>
-                *@
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light btn-sm dropdown-toggle px-3 fw-medium ct-auth-btn" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            @User.Identity.Name
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                                <a class="dropdown-item" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center gap-2">
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-sm px-3 fw-medium ct-auth-btn">
+                            Giriş Yap
+                        </a>
+                        <a asp-controller="Account" asp-action="Create" class="btn btn-sm px-3 fw-semibold ct-auth-btn ct-btn-accent">
+                            Kaydol
+                        </a>
+                    </div>
+                }
             </div>
         </div>
     </div>

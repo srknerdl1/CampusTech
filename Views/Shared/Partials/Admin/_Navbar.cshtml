@@ -35,6 +35,11 @@
                         Slider
                     </a>
                 </li>
+                <li class="nav-item">
+                 <a class="nav-link ct-nav-link" asp-controller="Users" asp-action="Index">
+                     Kullanıcılar
+                 </a>
+                </li>
             </ul>
 
             <div class="d-flex align-items-center gap-2">
@@ -42,8 +47,8 @@
                    asp-controller="Home" asp-action="Index" target="_blank">
                     Siteyi Gör ↗
                 </a>
-                <a href="#" class="btn btn-outline-danger btn-sm px-3 rounded-3">
-                    Çıkış Yap
+                <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger btn-sm px-3 rounded-3">
+                Çıkış Yap
                 </a>
             </div>
         </div>

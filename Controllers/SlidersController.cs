@@ -1,8 +1,10 @@
 using CampusTech.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CampusTech.Controllers;
 
+[Authorize]
 public class SlidersController : Controller
 {
     private readonly DataContext _context;
